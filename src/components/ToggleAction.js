@@ -6,11 +6,17 @@ function ToggleOptions({tasks}) {
     : tasks;
   return (
     <>
-      <h2>{showCompleted ? 'Completed Tasks' : 'Tasks List'}</h2>
-      {filteredTasks.length === 0 ? (
-        <p>No tasks to show</p>
-      ) : (
-        <ul>
+      {tasks.length > 0 && (
+           <button
+             className='button button-hover'
+             onClick={() => setShowCompleted(prev => !prev)}
+           >
+             {showCompleted ? 'Show All Tasks' : 'Completed Tasks'}
+            
+           </button>
+           
+         )}
+         <ul>
           {filteredTasks.map(task => (
             <li key={task.id}>
 
@@ -22,16 +28,6 @@ function ToggleOptions({tasks}) {
             </li>
           ))}
         </ul>
-        
-      )}
-      {tasks.length > 0 && (
-           <button
-             className='button button-hover'
-             onClick={() => setShowCompleted(prev => !prev)}
-           >
-             {showCompleted ? 'Show All Tasks' : 'Completed Tasks'}
-           </button>
-         )}
     </>
   );
 }
